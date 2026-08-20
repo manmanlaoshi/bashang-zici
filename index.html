@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八年级（八上）字词8天通关打卡</title>
+<style>
+:root{
+  --paper:#f7f3e9; --ink:#2b2b2b; --accent:#9c2b2b; --green:#3a6b4c; --line:#d8cdb5; --gold:#b8860b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Songti SC","SimSun",serif;background:var(--paper);color:var(--ink);line-height:1.6;padding:18px;max-width:900px;margin:0 auto}
+.banner{text-align:center;background:linear-gradient(135deg,#9c2b2b,#b8860b);color:#fff;border-radius:14px;padding:18px 14px;margin-bottom:6px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.banner h1{font-size:23px;letter-spacing:1px}
+.banner .s{font-size:13px;opacity:.92;margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}
+.tab{border:1px solid var(--line);background:#fffdf7;border-radius:20px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.2s}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab:hover{background:#f0eada}
+.count{text-align:center;color:#888;font-size:13px;margin-bottom:6px}
+.section-title{font-size:18px;color:var(--green);margin:20px 0 12px;border-left:4px solid var(--green);padding-left:10px}
+.section-title small{color:#888;font-weight:normal;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px}
+.card{perspective:800px;height:104px;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;border-radius:9px;border:1px solid var(--line);background:#fffdf7;box-shadow:2px 2px 0 var(--line)}
+.card-front .word{font-size:21px;font-weight:bold}
+.card-front .py{font-size:13px;color:var(--accent);margin-top:3px}
+.card-back{transform:rotateY(180deg);background:#fff8ef;justify-content:flex-start;padding-top:8px}
+.card-back .mean{font-size:12px;line-height:1.35}
+.card-back .src{font-size:10.5px;color:#999;margin-top:3px}
+.card-back .note{font-size:11px;color:var(--accent);margin-top:2px;font-weight:bold}
+.quiz{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:11px}
+.q{font-size:15px;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;background:#fff;transition:.2s;font-size:14px}
+.opt:hover{background:#f0eada}
+.opt.right{background:#e3f0e7;border-color:var(--green)}
+.opt.wrong{background:#f7e0e0;border-color:var(--accent)}
+.opt.disabled{cursor:default}
+.feedback{margin-top:8px;font-size:13px;display:none}
+.feedback.show{display:block}
+.feedback .ok{color:var(--green);font-weight:bold}
+.feedback .no{color:var(--accent);font-weight:bold}
+.report{background:#fff8ef;border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:14px;text-align:center}
+.r-title{font-size:16px;color:var(--green);font-weight:bold;margin-bottom:6px}
+.r-weak{font-size:14px;color:var(--accent);margin-bottom:5px}
+.r-weak.ok{color:var(--green)}
+.r-detail{font-size:12.5px;color:#666;margin-bottom:10px}
+.copy-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.copy-btn:hover{opacity:.92}
+.foot{text-align:center;color:#999;font-size:12px;margin-top:26px}
+
+/* 书写卡 / 标音卡 专用样式 */
+.card.write .card-front .py-big{font-size:19px;color:var(--accent);font-weight:bold;margin-bottom:5px}
+.card.write .card-front .mean{font-size:11px;color:#555;line-height:1.3}
+.card.write .card-front .src{font-size:10px;color:#999;margin-top:4px}
+.card.write .card-back .word{font-size:25px;font-weight:bold}
+.card.write .card-back .note{font-size:11px;color:var(--accent);margin-top:4px;font-weight:bold}
+.card.mark .card-front .word{font-size:25px;font-weight:bold}
+.card.mark .card-front .hint{font-size:11px;color:var(--accent);margin-top:5px}
+.card.mark .card-back .py-big{font-size:19px;color:var(--accent);font-weight:bold}
+.card.mark .card-back .src{font-size:10px;color:#999;margin-top:5px}
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'62c724c722f74c06a122763af1606900'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+<div class="banner">
+  <h1>八年级（八上）字词8天通关打卡</h1>
+  <div class="s">全册312个＝①当日词语全览（注音+解释）＋②看拼音写词语20个＋③标注读音5个 · 点卡片翻面核对 · 2024修订版全册覆盖</div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="count" id="count"></div>
+<div id="days"></div>
+
+<div class="foot">每天进步一点点，积跬步以至千里 ✦</div>
+
+<script>
+const allCards=[
+  {w:"溃退",p:"kuì tuì",m:"（军队）被打垮而退却。",src:"《消息二则》",n:""},
+  {w:"泄气",p:"xiè qì",m:"泄劲，失去信心。",src:"《消息二则》",n:""},
+  {w:"督战",p:"dū zhàn",m:"监督作战。",src:"《消息二则》",n:""},
+  {w:"要塞",p:"yào sài",m:"险要的关隘。",src:"《消息二则》",n:"塞读sài不读sāi"},
+  {w:"业已",p:"yè yǐ",m:"已经。",src:"《消息二则》",n:""},
+  {w:"摧枯拉朽",p:"cuī kū lā xiǔ",m:"比喻腐朽势力很容易被摧毁。",src:"《消息二则》",n:""},
+  {w:"锐不可当",p:"ruì bù kě dāng",m:"形容气势凶猛，不可阻挡。",src:"《消息二则》",n:"当读dāng不读dǎng"},
+  {w:"获悉",p:"huò xī",m:"得到消息或知道（某事）。",src:"《中国人首次进入自己的空间站》",n:""},
+  {w:"交会",p:"jiāo huì",m:"会合；相交。",src:"《中国人首次进入自己的空间站》",n:""},
+  {w:"节点",p:"jié diǎn",m:"整体事物中的某个关键点。",src:"《中国人首次进入自己的空间站》",n:""},
+  {w:"驻留",p:"zhù liú",m:"停留。",src:"《中国人首次进入自己的空间站》",n:""},
+  {w:"关键",p:"guān jiàn",m:"事物最关紧要的部分。",src:"《中国人首次进入自己的空间站》",n:""},
+  {w:"颁发",p:"bān fā",m:"发布，授予。",src:"《首届诺贝尔奖颁发》",n:""},
+  {w:"遗嘱",p:"yí zhǔ",m:"生前对死后事务的嘱咐。",src:"《首届诺贝尔奖颁发》",n:""},
+  {w:"建树",p:"jiàn shù",m:"建立的功绩。",src:"《首届诺贝尔奖颁发》",n:""},
+  {w:"仲裁",p:"zhòng cái",m:"第三者居中公断。",src:"《首届诺贝尔奖颁发》",n:"仲读zhòng不读zhōng"},
+  {w:"巨额",p:"jù é",m:"巨大的数额。",src:"《首届诺贝尔奖颁发》",n:""},
+  {w:"凌空",p:"líng kōng",m:"高升到天上或耸立空中。",src:"《“飞天”凌空》",n:""},
+  {w:"翘首",p:"qiáo shǒu",m:"仰起头眺望远处。",src:"《“飞天”凌空》",n:"翘读qiáo不读qiào"},
+  {w:"酷似",p:"kù sì",m:"极其相似。",src:"《“飞天”凌空》",n:""},
+  {w:"潇洒",p:"xiāo sǎ",m:"自然大方，不拘束。",src:"《“飞天”凌空》",n:""},
+  {w:"轻盈",p:"qīng yíng",m:"姿态轻柔优美。",src:"《“飞天”凌空》",n:""},
+  {w:"悄然",p:"qiǎo rán",m:"安静而无声。",src:"《“飞天”凌空》",n:"悄读qiǎo不读qiāo"},
+  {w:"由衷",p:"yóu zhōng",m:"出自内心。",src:"《“飞天”凌空》",n:""},
+  {w:"新秀",p:"xīn xiù",m:"新涌现的优秀人才。",src:"《“飞天”凌空》",n:""},
+  {w:"屏息敛声",p:"bǐng xī liǎn shēng",m:"抑制语声和呼吸。",src:"《“飞天”凌空》",n:"屏读bǐng不读píng"},
+  {w:"眼花缭乱",p:"yǎn huā liáo luàn",m:"看见复杂纷繁的东西感到迷乱。",src:"《“飞天”凌空》",n:""},
+  {w:"如梦初醒",p:"rú mèng chū xǐng",m:"比喻从糊涂中刚刚醒悟。",src:"《“飞天”凌空》",n:""},
+  {w:"桅杆",p:"wéi gān",m:"船上挂帆的杆子。",src:"《一着惊海天》",n:"桅读wéi"},
+  {w:"浩瀚",p:"hào hàn",m:"广大，繁多。",src:"《一着惊海天》",n:""},
+  {w:"娴熟",p:"xián shú",m:"熟练。",src:"《一着惊海天》",n:""},
+  {w:"咆哮",p:"páo xiào",m:"形容人的暴怒喊叫或水奔腾。",src:"《一着惊海天》",n:""},
+  {w:"紧绷",p:"jǐn bēng",m:"紧紧地绷着。",src:"《一着惊海天》",n:""},
+  {w:"镌刻",p:"juān kè",m:"雕刻。",src:"《一着惊海天》",n:"镌读juān不读juàn"},
+  {w:"一丝不苟",p:"yī sī bù gǒu",m:"办事认真，最细微处也不马虎。",src:"《一着惊海天》",n:""},
+  {w:"白手起家",p:"bái shǒu qǐ jiā",m:"在条件很差下创立事业。",src:"《一着惊海天》",n:""},
+  {w:"殚精竭虑",p:"dān jīng jié lǜ",m:"用尽精力，费尽心思。",src:"《一着惊海天》",n:""},
+  {w:"初衷",p:"chū zhōng",m:"最初的心愿。",src:"《国行公祭，为佑世界和平》",n:""},
+  {w:"杀戮",p:"shā lù",m:"杀害；屠杀。",src:"《国行公祭，为佑世界和平》",n:"戮读lù不读chuō"},
+  {w:"篡改",p:"cuàn gǎi",m:"别有用心地改动或曲解。",src:"《国行公祭，为佑世界和平》",n:"篡读cuàn"},
+  {w:"抵赖",p:"dǐ lài",m:"用谎言否认事实。",src:"《国行公祭，为佑世界和平》",n:""},
+  {w:"妄图",p:"wàng tú",m:"狂妄地谋划。",src:"《国行公祭，为佑世界和平》",n:""},
+  {w:"辱没",p:"rǔ mò",m:"玷污，使不光彩。",src:"《国行公祭，为佑世界和平》",n:"没读mò不读méi"},
+  {w:"呓语",p:"yì yǔ",m:"梦话；胡话。",src:"《国行公祭，为佑世界和平》",n:"呓读yì"},
+  {w:"遁形",p:"dùn xíng",m:"隐藏形迹。",src:"《国行公祭，为佑世界和平》",n:"遁读dùn"},
+  {w:"铭记",p:"míng jì",m:"深深地记在心里。",src:"《国行公祭，为佑世界和平》",n:""},
+  {w:"彰显",p:"zhāng xiǎn",m:"鲜明地显示。",src:"《国行公祭，为佑世界和平》",n:""},
+  {w:"惨绝人寰",p:"cǎn jué rén huán",m:"形容悲惨到了极点。",src:"《国行公祭，为佑世界和平》",n:"寰读huán"},
+  {w:"振聋发聩",p:"zhèn lóng fā kuì",m:"唤醒糊涂麻木的人。",src:"《国行公祭，为佑世界和平》",n:"聩读kuì不读guì"},
+  {w:"挟",p:"xié",m:"夹在腋下或指间。",src:"《藤野先生》",n:"挟读xié不读jiā"},
+  {w:"樱花",p:"yīng huā",m:"樱树的花。",src:"《藤野先生》",n:""},
+  {w:"绯红",p:"fēi hóng",m:"鲜红。",src:"《藤野先生》",n:"绯读fēi不读fěi"},
+  {w:"宛如",p:"wǎn rú",m:"好像。",src:"《藤野先生》",n:""},
+  {w:"掌故",p:"zhǎng gù",m:"历史上的人物事迹等传说。",src:"《藤野先生》",n:""},
+  {w:"落第",p:"luò dì",m:"科举考试没考中；泛指不及格。",src:"《藤野先生》",n:""},
+  {w:"畸形",p:"jī xíng",m:"发育不正常；不规则。",src:"《藤野先生》",n:"畸读jī"},
+  {w:"不逊",p:"bú xùn",m:"没有礼貌，骄傲。",src:"《藤野先生》",n:""},
+  {w:"匿名",p:"nì míng",m:"不署名或隐瞒真名。",src:"《藤野先生》",n:"匿读nì"},
+  {w:"诘责",p:"jié zé",m:"质问并责备。",src:"《藤野先生》",n:"诘读jié"},
+  {w:"呜呼",p:"wū hū",m:"叹词，表示叹息。",src:"《藤野先生》",n:""},
+  {w:"凄然",p:"qī rán",m:"形容悲伤。",src:"《藤野先生》",n:""},
+  {w:"教诲",p:"jiào huì",m:"教训，教导。",src:"《藤野先生》",n:"诲读huì不读huǐ"},
+  {w:"油光可鉴",p:"yóu guāng kě jiàn",m:"形容光亮润泽。",src:"《藤野先生》",n:"鉴读jiàn"},
+  {w:"杳无消息",p:"yǎo wú xiāo xī",m:"一直得不到一点消息。",src:"《藤野先生》",n:"杳读yǎo"},
+  {w:"抑扬顿挫",p:"yì yáng dùn cuò",m:"声音高低起伏、停顿转折。",src:"《藤野先生》",n:""},
+  {w:"正人君子",p:"zhèng rén jūn zǐ",m:"品行端正的人（含讽刺时指假正经）。",src:"《藤野先生》",n:""},
+  {w:"深恶痛疾",p:"shēn wù tòng jí",m:"极为厌恶、痛恨。",src:"《藤野先生》",n:"恶读wù不读è"},
+  {w:"舀",p:"yǎo",m:"用瓢、勺等取流质。",src:"《回忆鲁迅先生》",n:""},
+  {w:"揩",p:"kāi",m:"擦，抹。",src:"《回忆鲁迅先生》",n:"揩读kāi不读kǎi"},
+  {w:"咳嗽",p:"ké sou",m:"喉部受刺激而发声。",src:"《回忆鲁迅先生》",n:"嗽读sou轻声"},
+  {w:"调羹",p:"tiáo gēng",m:"羹匙，汤匙。",src:"《回忆鲁迅先生》",n:"调读tiáo"},
+  {w:"绞肉",p:"jiǎo ròu",m:"把肉绞碎。",src:"《回忆鲁迅先生》",n:"绞读jiǎo"},
+  {w:"薪金",p:"xīn jīn",m:"薪水。",src:"《回忆鲁迅先生》",n:""},
+  {w:"校对",p:"jiào duì",m:"按原稿核对有无错误。",src:"《回忆鲁迅先生》",n:"校读jiào不读xiào"},
+  {w:"草率",p:"cǎo shuài",m:"做事不认真，敷衍了事。",src:"《回忆鲁迅先生》",n:"率读shuài不读lǜ"},
+  {w:"悠然",p:"yōu rán",m:"安闲、闲适的样子。",src:"《回忆鲁迅先生》",n:""},
+  {w:"吩咐",p:"fēn fù",m:"口头指派或嘱咐。",src:"《回忆鲁迅先生》",n:"咐读fu轻声"},
+  {w:"抹杀",p:"mǒ shā",m:"一概不计，完全勾销。",src:"《回忆鲁迅先生》",n:"抹读mǒ不读mā"},
+  {w:"疙瘩",p:"gē da",m:"疑虑或不易解决的问题。",src:"《回忆鲁迅先生》",n:"瘩读da轻声"},
+  {w:"深恶痛绝",p:"shēn wù tòng jué",m:"极端厌恶、痛恨。",src:"《回忆鲁迅先生》",n:"恶读wù"},
+  {w:"不以为然",p:"bù yǐ wéi rán",m:"不认为是对的，表示不同意。",src:"《回忆鲁迅先生》",n:""},
+  {w:"潜质",p:"qián zhì",m:"潜在的素质。",src:"《天上有颗南仁东星》",n:"潜读qián不读qiǎn"},
+  {w:"尴尬",p:"gān gà",m:"处境困难，不好处理。",src:"《天上有颗南仁东星》",n:"尴gān尬gà"},
+  {w:"筛选",p:"shāi xuǎn",m:"通过淘汰的方法挑选。",src:"《天上有颗南仁东星》",n:"筛读shāi"},
+  {w:"篝火",p:"gōu huǒ",m:"野外架木柴燃烧的火堆。",src:"《天上有颗南仁东星》",n:"篝读gōu"},
+  {w:"目睹",p:"mù dǔ",m:"亲眼看到。",src:"《天上有颗南仁东星》",n:"睹读dǔ"},
+  {w:"严丝合缝",p:"yán sī hé fèng",m:"缝隙密合，看不出拼凑痕迹。",src:"《天上有颗南仁东星》",n:"缝读fèng不读féng"},
+  {w:"瞠目结舌",p:"chēng mù jié shé",m:"瞪着眼说不出话，形容受窘或惊呆。",src:"《天上有颗南仁东星》",n:"瞠读chēng不读táng"},
+  {w:"热泪盈眶",p:"rè lèi yíng kuàng",m:"激动的泪水充满眼眶。",src:"《天上有颗南仁东星》",n:"眶读kuàng"},
+  {w:"一览无余",p:"yī lǎn wú yú",m:"一眼看去全部收入眼底。",src:"《天上有颗南仁东星》",n:""},
+  {w:"朝气蓬勃",p:"zhāo qì péng bó",m:"充满生命和活力。",src:"《天上有颗南仁东星》",n:"朝读zhāo不读cháo"},
+  {w:"微妙",p:"wēi miào",m:"深奥玄妙，难以捉摸。",src:"《美丽的颜色》",n:""},
+  {w:"燥热",p:"zào rè",m:"热得难受。",src:"《美丽的颜色》",n:"燥读zào别与躁混"},
+  {w:"沥青",p:"lì qīng",m:"黑色可溶于二硫化碳的有机物。",src:"《美丽的颜色》",n:"沥读lì"},
+  {w:"骤雨",p:"zhòu yǔ",m:"短时急骤的降雨。",src:"《美丽的颜色》",n:"骤读zhòu"},
+  {w:"窒息",p:"zhì xī",m:"呼吸困难甚至停止。",src:"《美丽的颜色》",n:"窒读zhì"},
+  {w:"吹嘘",p:"chuī xū",m:"夸张地宣扬。",src:"《美丽的颜色》",n:""},
+  {w:"荧光",p:"yíng guāng",m:"冷发光现象。",src:"《美丽的颜色》",n:"荧读yíng"},
+  {w:"筋疲力尽",p:"jīn pí lì jìn",m:"精神和身体十分劳累。",src:"《美丽的颜色》",n:""},
+  {w:"和颜悦色",p:"hé yán yuè sè",m:"脸色和蔼喜悦。",src:"《美丽的颜色》",n:""},
+  {w:"阙处",p:"quē chù",m:"空隙、缺口（同“缺”）。",src:"《三峡》",n:"阙读quē通缺"},
+  {w:"襄陵",p:"xiāng líng",m:"水漫上丘陵。",src:"《三峡》",n:"襄读xiāng"},
+  {w:"沿溯",p:"yán sù",m:"顺流而下、逆流而上。",src:"《三峡》",n:"溯读sù不读shù"},
+  {w:"素湍",p:"sù tuān",m:"白色的急流。",src:"《三峡》",n:"湍读tuān"},
+  {w:"绝巘",p:"jué yǎn",m:"极高的山峰。",src:"《三峡》",n:"巘读yǎn"},
+  {w:"飞漱",p:"fēi shù",m:"冲荡。",src:"《三峡》",n:"漱读shù"},
+  {w:"属引",p:"zhǔ yǐn",m:"连续不断。",src:"《三峡》",n:"属读zhǔ不读shǔ"},
+  {w:"曦月",p:"xī yuè",m:"日光，这里指太阳。",src:"《三峡》",n:"曦读xī"},
+  {w:"重岩叠嶂",p:"chóng yán dié zhàng",m:"重重叠叠的山峰。",src:"《三峡》",n:"嶂读zhàng"},
+  {w:"御风",p:"yù fēng",m:"驾着风。",src:"《三峡》",n:"御读yù"},
+  {w:"林寒涧肃",p:"lín hán jiàn sù",m:"树林清寒，山涧寂静。",src:"《三峡》",n:"涧读jiàn"},
+  {w:"长啸",p:"cháng xiào",m:"拉长声音呼喊。",src:"《三峡》",n:"啸读xiào"},
+  {w:"夕日欲颓",p:"xī rì yù tuí",m:"太阳快要落山。",src:"《短文二篇》",n:"颓读tuí不读tuì"},
+  {w:"沉鳞竞跃",p:"chén lín jìng yuè",m:"潜游的鱼争相跃出水面。",src:"《短文二篇》",n:""},
+  {w:"与其奇者",p:"yù qí qí zhě",m:"欣赏这山川的奇景。",src:"《短文二篇》",n:"与读yù不读yǔ"},
+  {w:"未寝",p:"wèi qǐn",m:"还没有睡觉。",src:"《短文二篇》",n:"寝读qǐn"},
+  {w:"相与",p:"xiāng yǔ",m:"共同，一起。",src:"《短文二篇》",n:""},
+  {w:"藻荇",p:"zǎo xìng",m:"水草，比喻竹柏影。",src:"《短文二篇》",n:"荇读xìng"},
+  {w:"竹柏",p:"zhú bǎi",m:"竹子与柏树。",src:"《短文二篇》",n:"柏读bǎi不读bó"},
+  {w:"缥碧",p:"piǎo bì",m:"青白色（江水）。",src:"《与朱元思书》",n:"缥读piǎo"},
+  {w:"急湍",p:"jí tuān",m:"急流的水。",src:"《与朱元思书》",n:"湍读tuān"},
+  {w:"轩邈",p:"xuān miǎo",m:"比高比远（形容山势）。",src:"《与朱元思书》",n:"邈读miǎo"},
+  {w:"泠泠",p:"líng líng",m:"形容水声清越。",src:"《与朱元思书》",n:"泠读líng"},
+  {w:"嘤嘤",p:"yīng yīng",m:"鸟鸣声。",src:"《与朱元思书》",n:"嘤读yīng"},
+  {w:"鸢飞",p:"yuān fēi",m:"老鹰飞翔。",src:"《与朱元思书》",n:"鸢读yuān"},
+  {w:"戾天",p:"lì tiān",m:"至天，冲天。",src:"《与朱元思书》",n:"戾读lì"},
+  {w:"经纶",p:"jīng lún",m:"筹划、治理（世务）。",src:"《与朱元思书》",n:"纶读lún"},
+  {w:"窥谷",p:"kuī gǔ",m:"看山谷。",src:"《与朱元思书》",n:"窥读kuī"},
+  {w:"横柯",p:"héng kē",m:"横斜的树枝。",src:"《与朱元思书》",n:"柯读kē"},
+  {w:"东皋",p:"dōng gāo",m:"东边的高地，泛指田野。",src:"《唐诗五首》",n:"皋读gāo"},
+  {w:"薄暮",p:"bó mù",m:"傍晚。",src:"《唐诗五首》",n:"薄读bó不读báo"},
+  {w:"徙倚",p:"xǐ yǐ",m:"徘徊。",src:"《唐诗五首》",n:"徙读xǐ不读tú"},
+  {w:"驱犊",p:"qū dú",m:"赶着小牛。",src:"《唐诗五首》",n:"犊读dú"},
+  {w:"采薇",p:"cǎi wēi",m:"采野菜（指隐居）。",src:"《唐诗五首》",n:"薇读wēi"},
+  {w:"崔颢",p:"cuī hào",m:"唐代诗人名。",src:"《唐诗五首》",n:"颢读hào"},
+  {w:"千载",p:"qiān zǎi",m:"千年。",src:"《唐诗五首》",n:"载读zǎi不读zài"},
+  {w:"燕然",p:"yān rán",m:"古山名，指边塞。",src:"《唐诗五首》",n:"燕读yān不读yàn"},
+  {w:"征蓬",p:"zhēng péng",m:"飘飞的蓬草，喻漂泊。",src:"《唐诗五首》",n:"蓬读péng"},
+  {w:"迂",p:"yū",m:"曲折，绕远。",src:"《背影》",n:""},
+  {w:"拭",p:"shì",m:"揩擦。",src:"《背影》",n:""},
+  {w:"搀",p:"chān",m:"在旁边扶助。",src:"《背影》",n:"搀读chān"},
+  {w:"交卸",p:"jiāo xiè",m:"卸除职务交付后任。",src:"《背影》",n:""},
+  {w:"狼藉",p:"láng jí",m:"乱七八糟，杂乱不堪。",src:"《背影》",n:"藉读jí不读jì"},
+  {w:"簌簌",p:"sù sù",m:"形容泪流或风吹的声音。",src:"《背影》",n:""},
+  {w:"赋闲",p:"fù xián",m:"没有职业在家闲着。",src:"《背影》",n:""},
+  {w:"游逛",p:"yóu guàng",m:"为了消遣闲走。",src:"《背影》",n:""},
+  {w:"踌躇",p:"chóu chú",m:"犹豫不决。",src:"《背影》",n:""},
+  {w:"马褂",p:"mǎ guà",m:"旧时男子穿在长袍外的短褂。",src:"《背影》",n:"褂读guà"},
+  {w:"蹒跚",p:"pán shān",m:"腿脚不灵便，走路摇摆。",src:"《背影》",n:"蹒读pán"},
+  {w:"颓唐",p:"tuí táng",m:"萎靡不振。",src:"《背影》",n:"颓读tuí"},
+  {w:"琐屑",p:"suǒ xiè",m:"细小琐碎的事。",src:"《背影》",n:"屑读xiè"},
+  {w:"触目伤怀",p:"chù mù shāng huái",m:"看到某种情景而内心伤悲。",src:"《背影》",n:""},
+  {w:"差使",p:"chāi shǐ",m:"职务或官职。",src:"《背影》",n:"差读chāi"},
+  {w:"开垦",p:"kāi kěn",m:"把荒地垦植成农田。",src:"《白杨礼赞》",n:""},
+  {w:"主宰",p:"zhǔ zǎi",m:"支配，统治。",src:"《白杨礼赞》",n:""},
+  {w:"倦怠",p:"juàn dài",m:"疲乏，懈怠。",src:"《白杨礼赞》",n:""},
+  {w:"丫枝",p:"yā zhī",m:"树木枝杈。",src:"《白杨礼赞》",n:""},
+  {w:"倔强",p:"jué jiàng",m:"刚强不屈服。",src:"《白杨礼赞》",n:"强读jiàng不读qiáng"},
+  {w:"婆娑",p:"pó suō",m:"盘旋舞动、纷披的样子。",src:"《白杨礼赞》",n:"娑读suō"},
+  {w:"虬枝",p:"qiú zhī",m:"盘曲如龙的角枝。",src:"《白杨礼赞》",n:"虬读qiú"},
+  {w:"伟岸",p:"wěi àn",m:"魁梧，高大。",src:"《白杨礼赞》",n:""},
+  {w:"傲然",p:"ào rán",m:"坚强不屈的样子。",src:"《白杨礼赞》",n:""},
+  {w:"宛然",p:"wǎn rán",m:"仿佛，逼真地。",src:"《白杨礼赞》",n:""},
+  {w:"秀颀",p:"xiù qí",m:"美而高。",src:"《白杨礼赞》",n:"颀读qí"},
+  {w:"鄙视",p:"bǐ shì",m:"轻视，看不起。",src:"《白杨礼赞》",n:""},
+  {w:"妙手偶得",p:"miào shǒu ǒu dé",m:"文学素养深的人偶然间得到妙语。",src:"《白杨礼赞》",n:""},
+  {w:"坦荡如砥",p:"tǎn dàng rú dǐ",m:"宽广平坦如磨刀石。",src:"《白杨礼赞》",n:"砥读dǐ"},
+  {w:"潜滋暗长",p:"qián zī àn zhǎng",m:"暗暗地生长。",src:"《白杨礼赞》",n:""},
+  {w:"恹恹欲睡",p:"yān yān yù shuì",m:"精神萎靡像要睡觉。",src:"《白杨礼赞》",n:"恹读yān"},
+  {w:"旁逸斜出",p:"páng yì xié chū",m:"树枝从旁边斜伸出来。",src:"《白杨礼赞》",n:""},
+  {w:"百折不挠",p:"bǎi zhé bù náo",m:"无论受多少挫折都不退缩。",src:"《白杨礼赞》",n:"挠读náo"},
+  {w:"兴味",p:"xìng wèi",m:"兴趣，趣味。",src:"《散文二篇》",n:"兴读xìng"},
+  {w:"洗涤",p:"xǐ dí",m:"洗去脏东西。",src:"《散文二篇》",n:"涤读dí"},
+  {w:"卑微",p:"bēi wēi",m:"地位低下而渺小。",src:"《散文二篇》",n:""},
+  {w:"牛犊",p:"niú dú",m:"小牛。",src:"《散文二篇》",n:"犊读dú"},
+  {w:"茸毛",p:"róng máo",m:"柔软纤细的毛。",src:"《散文二篇》",n:"茸读róng"},
+  {w:"消逝",p:"xiāo shì",m:"消失。",src:"《散文二篇》",n:""},
+  {w:"繁殖",p:"fán zhí",m:"生物产生新个体。",src:"《散文二篇》",n:"殖读zhí"},
+  {w:"凋谢",p:"diāo xiè",m:"草木花叶脱落。",src:"《散文二篇》",n:"凋读diāo"},
+  {w:"遏制",p:"è zhì",m:"制止，控制。",src:"《散文二篇》",n:"遏读è"},
+  {w:"濒临",p:"bīn lín",m:"紧靠，接近。",src:"《散文二篇》",n:"濒读bīn不读pín"},
+  {w:"深渊",p:"shēn yuān",m:"很深的水，喻危险境地。",src:"《散文二篇》",n:""},
+  {w:"星辰",p:"xīng chén",m:"星的总称。",src:"《散文二篇》",n:""},
+  {w:"辟邪",p:"bì xié",m:"避免或驱除邪祟。",src:"《昆明的雨》",n:"辟读bì不读pì"},
+  {w:"鲜腴",p:"xiān yú",m:"新鲜肥美。",src:"《昆明的雨》",n:"腴读yú"},
+  {w:"篱笆",p:"lí ba",m:"用竹木等编成的障蔽物。",src:"《昆明的雨》",n:"笆读ba轻声"},
+  {w:"格调",p:"gé diào",m:"风格，品味。",src:"《昆明的雨》",n:"调读diào"},
+  {w:"吆喝",p:"yāo hè",m:"大声喊叫（叫卖）。",src:"《昆明的雨》",n:"喝读hè不读hē"},
+  {w:"暮年",p:"mù nián",m:"晚年。",src:"《昆明的雨》",n:""},
+  {w:"情味",p:"qíng wèi",m:"情调，意味。",src:"《昆明的雨》",n:""},
+  {w:"苔痕",p:"tái hén",m:"苔藓滋生留下的痕迹。",src:"《昆明的雨》",n:"苔读tái"},
+  {w:"密匝匝",p:"mì zā zā",m:"很稠密的样子。",src:"《昆明的雨》",n:"匝读zā"},
+  {w:"连绵不断",p:"lián mián bù duàn",m:"连续不间断。",src:"《昆明的雨》",n:""},
+  {w:"张目结舌",p:"zhāng mù jié shé",m:"睁大眼说不出话，形容惊讶。",src:"《昆明的雨》",n:""},
+  {w:"初来乍到",p:"chū lái zhà dào",m:"刚到一个新地方。",src:"《昆明的雨》",n:"乍读zhà"},
+  {w:"雄跨",p:"xióng kuà",m:"有气派地跨越。",src:"《中国石拱桥》",n:""},
+  {w:"记载",p:"jì zǎi",m:"把事情写下来。",src:"《中国石拱桥》",n:"载读zǎi不读zài"},
+  {w:"残损",p:"cán sǔn",m:"残缺破损。",src:"《中国石拱桥》",n:"损读sǔn"},
+  {w:"古朴",p:"gǔ pǔ",m:"朴素而有古代风格。",src:"《中国石拱桥》",n:""},
+  {w:"桥墩",p:"qiáo dūn",m:"桥梁下面的墩子。",src:"《中国石拱桥》",n:"墩读dūn"},
+  {w:"推崇",p:"tuī chóng",m:"十分推重。",src:"《中国石拱桥》",n:"崇读chóng"},
+  {w:"侵略",p:"qīn lüè",m:"侵犯掠夺。",src:"《中国石拱桥》",n:"略读lüè"},
+  {w:"序幕",p:"xù mù",m:"重大事件的开端。",src:"《中国石拱桥》",n:""},
+  {w:"巧妙绝伦",p:"qiǎo miào jué lún",m:"灵巧高明，无与伦比。",src:"《中国石拱桥》",n:"伦读lún"},
+  {w:"交头接耳",p:"jiāo tóu jiē ěr",m:"凑近低声交谈。",src:"《中国石拱桥》",n:""},
+  {w:"惟妙惟肖",p:"wéi miào wéi xiào",m:"描写或模仿得非常逼真。",src:"《中国石拱桥》",n:"肖读xiào不读xiāo"},
+  {w:"独一无二",p:"dú yī wú èr",m:"没有相同的，唯一。",src:"《中国石拱桥》",n:""},
+  {w:"竹竿",p:"zhú gān",m:"砍下来的竹子的主干。",src:"《苏州园林》",n:"竿读gān"},
+  {w:"映衬",p:"yìng chèn",m:"映照衬托。",src:"《苏州园林》",n:"衬读chèn"},
+  {w:"败笔",p:"bài bǐ",m:"写得不好或画得不好的部分。",src:"《苏州园林》",n:""},
+  {w:"丘壑",p:"qiū hè",m:"山陵溪谷，喻深远意境。",src:"《苏州园林》",n:"壑读hè"},
+  {w:"雷同",p:"léi tóng",m:"不该相同而相同。",src:"《苏州园林》",n:""},
+  {w:"嶙峋",p:"lín xún",m:"枯瘦突兀的样子。",src:"《苏州园林》",n:"嶙lín峋xún"},
+  {w:"依傍",p:"yī bàng",m:"依靠，模仿。",src:"《苏州园林》",n:"傍读bàng"},
+  {w:"蔓延",p:"màn yán",m:"像蔓草一样向周围扩展。",src:"《苏州园林》",n:"蔓读màn不读wàn"},
+  {w:"蔷薇",p:"qiáng wēi",m:"落叶灌木，花有芳香。",src:"《苏州园林》",n:"蔷qiáng薇wēi"},
+  {w:"芭蕉",p:"bā jiāo",m:"多年生草本植物。",src:"《苏州园林》",n:"蕉读jiāo"},
+  {w:"雕镂",p:"diāo lòu",m:"雕刻。",src:"《苏州园林》",n:"镂读lòu"},
+  {w:"斟酌",p:"zhēn zhuó",m:"考虑是否可行或适当。",src:"《苏州园林》",n:"酌读zhuó"},
+  {w:"明艳",p:"míng yàn",m:"鲜明艳丽。",src:"《苏州园林》",n:""},
+  {w:"因地制宜",p:"yīn dì zhì yí",m:"根据不同情况规定适宜办法。",src:"《苏州园林》",n:""},
+  {w:"自出心裁",p:"zì chū xīn cái",m:"独创一格，与众不同。",src:"《苏州园林》",n:"裁读cái"},
+  {w:"重峦叠嶂",p:"chóng luán dié zhàng",m:"重重叠叠的山峰。",src:"《苏州园林》",n:"峦读luán"},
+  {w:"俯仰生姿",p:"fǔ yǎng shēng zī",m:"无论俯视仰视都形成美好姿态。",src:"《苏州园林》",n:""},
+  {w:"瞻仰",p:"zhān yǎng",m:"怀着恭敬的心情仰望。",src:"《人民英雄永垂不朽》",n:"瞻读zhān"},
+  {w:"橘黄",p:"jú huáng",m:"像橘子皮那样的颜色。",src:"《人民英雄永垂不朽》",n:""},
+  {w:"上溯",p:"shàng sù",m:"从现在往以前推。",src:"《人民英雄永垂不朽》",n:"溯读sù"},
+  {w:"销毁",p:"xiāo huǐ",m:"烧掉，毁掉。",src:"《人民英雄永垂不朽》",n:""},
+  {w:"挑衅",p:"tiǎo xìn",m:"借端生事引起冲突。",src:"《人民英雄永垂不朽》",n:"衅读xìn"},
+  {w:"旌旗",p:"jīng qí",m:"各种旗子。",src:"《人民英雄永垂不朽》",n:"旌读jīng"},
+  {w:"峻峭",p:"jùn qiào",m:"山高而陡。",src:"《人民英雄永垂不朽》",n:""},
+  {w:"天堑",p:"tiān qiàn",m:"天然隔断交通的大沟。",src:"《人民英雄永垂不朽》",n:"堑读qiàn"},
+  {w:"永垂不朽",p:"yǒng chuí bù xiǔ",m:"姓名事迹精神永远流传。",src:"《人民英雄永垂不朽》",n:""},
+  {w:"慷慨激昂",p:"kāng kǎi jī áng",m:"情绪语调激动昂扬而充满正气。",src:"《人民英雄永垂不朽》",n:"慨读kǎi"},
+  {w:"巍峨",p:"wēi é",m:"形容山或建筑高大。",src:"《人民英雄永垂不朽》",n:"峨读é"},
+  {w:"矗立",p:"chù lì",m:"高耸地立着。",src:"《人民英雄永垂不朽》",n:"矗读chù"},
+  {w:"手绢",p:"shǒu juàn",m:"随身带的小方块织物。",src:"《梦回繁华》",n:"绢读juàn"},
+  {w:"驮",p:"tuó",m:"用背负载。",src:"《梦回繁华》",n:"驮读tuó"},
+  {w:"冗",p:"rǒng",m:"繁杂。",src:"《梦回繁华》",n:"冗读rǒng"},
+  {w:"翰林",p:"hàn lín",m:"古代官署名，泛指文翰之士。",src:"《梦回繁华》",n:"翰读hàn"},
+  {w:"题跋",p:"tí bá",m:"写在书籍字画前后的文字。",src:"《梦回繁华》",n:"跋读bá"},
+  {w:"擅长",p:"shàn cháng",m:"在某方面有特长。",src:"《梦回繁华》",n:"擅读shàn"},
+  {w:"考订",p:"kǎo dìng",m:"考据订正。",src:"《梦回繁华》",n:""},
+  {w:"田畴",p:"tián chóu",m:"田地。",src:"《梦回繁华》",n:"畴读chóu"},
+  {w:"岔道",p:"chà dào",m:"分岔的道路。",src:"《梦回繁华》",n:"岔读chà"},
+  {w:"簇拥",p:"cù yōng",m:"许多人紧紧围着。",src:"《梦回繁华》",n:"簇读cù"},
+  {w:"踏青",p:"tà qīng",m:"春天到郊野游玩。",src:"《梦回繁华》",n:"踏读tà"},
+  {w:"宏敞",p:"hóng chǎng",m:"宽敞宏大。",src:"《梦回繁华》",n:""},
+  {w:"摄取",p:"shè qǔ",m:"拍摄，吸收。",src:"《梦回繁华》",n:"摄读shè"},
+  {w:"遒劲",p:"qiú jìng",m:"雄健有力（多指书画)。",src:"《梦回繁华》",n:"劲读jìng不读jìn"},
+  {w:"春寒料峭",p:"chūn hán liào qiào",m:"早春微寒。",src:"《梦回繁华》",n:"峭读qiào"},
+  {w:"长途跋涉",p:"cháng tú bá shè",m:"远距离翻山涉水。",src:"《梦回繁华》",n:"跋读bá"},
+  {w:"摩肩接踵",p:"mó jiān jiē zhǒng",m:"人多拥挤。",src:"《梦回繁华》",n:"踵读zhǒng"},
+  {w:"络绎不绝",p:"luò yì bù jué",m:"前后相接，连续不断。",src:"《梦回繁华》",n:"绎读yì"},
+  {w:"七里之郭",p:"qī lǐ zhī guō",m:"外城。",src:"《孟子》三章",n:"郭读guō"},
+  {w:"米粟",p:"mǐ sù",m:"粮食。",src:"《孟子》三章",n:"粟读sù不读lì"},
+  {w:"域民",p:"yù mín",m:"使人民定居。",src:"《孟子》三章",n:"域读yù"},
+  {w:"畔之",p:"pàn zhī",m:"背叛（同“叛”）。",src:"《孟子》三章",n:"畔读pàn通叛"},
+  {w:"公孙衍",p:"gōng sūn yǎn",m:"战国纵横家名。",src:"《孟子》三章",n:"衍读yǎn"},
+  {w:"天下熄",p:"tiān xià xī",m:"指战争停息。",src:"《孟子》三章",n:"熄读xī"},
+  {w:"富贵不能淫",p:"fù guì bù néng yín",m:"富贵不能使他迷惑。",src:"《孟子》三章",n:"淫读yín"},
+  {w:"畎亩",p:"quǎn mǔ",m:"田间，田地。",src:"《孟子》三章",n:"畎读quǎn"},
+  {w:"傅说",p:"fù yuè",m:"殷商贤相名。",src:"《孟子》三章",n:"说读yuè不读shuō"},
+  {w:"胶鬲",p:"jiāo gé",m:"殷商贤臣名。",src:"《孟子》三章",n:"鬲读gé"},
+  {w:"曾益",p:"zēng yì",m:"增加（同“增”）。",src:"《孟子》三章",n:"曾读zēng通增"},
+  {w:"法家拂士",p:"fǎ jiā bì shì",m:"辅佐君主的贤士（同“弼”）。",src:"《孟子》三章",n:"拂读bì通弼"},
+  {w:"丈夫之冠",p:"zhàng fū zhī guàn",m:"男子成年加冠礼。",src:"《孟子》三章",n:"冠读guàn不读guān"},
+  {w:"贫贱",p:"pín jiàn",m:"贫穷卑贱。",src:"《孟子》三章",n:""},
+  {w:"万仞",p:"wàn rèn",m:"形容极高（仞为长度单位）。",src:"《愚公移山》",n:"仞读rèn"},
+  {w:"冀州",p:"jì zhōu",m:"古地名，今河北一带。",src:"《愚公移山》",n:"冀读jì"},
+  {w:"惩山北之塞",p:"chéng shān běi zhī sè",m:"苦于山北阻塞。",src:"《愚公移山》",n:"惩读chéng塞sè"},
+  {w:"迂",p:"yū",m:"曲折，绕远。",src:"《愚公移山》",n:""},
+  {w:"魁父",p:"kuí fù",m:"小山名。",src:"《愚公移山》",n:"魁读kuí"},
+  {w:"荷担",p:"hè dān",m:"挑担子。",src:"《愚公移山》",n:"荷读hè不读hé"},
+  {w:"叩石垦壤",p:"kòu shí kěn rǎng",m:"敲石挖土。",src:"《愚公移山》",n:"叩读kòu"},
+  {w:"箕畚",p:"jī běn",m:"用箕和畚运土石的工具。",src:"《愚公移山》",n:"箕jī畚běn"},
+  {w:"孀妻",p:"shuāng qī",m:"寡妇。",src:"《愚公移山》",n:"孀读shuāng"},
+  {w:"始龀",p:"shǐ chèn",m:"刚刚换牙，指童年。",src:"《愚公移山》",n:"龀读chèn"},
+  {w:"智叟",p:"zhì sǒu",m:"聪明的老头（文中嘲称）。",src:"《愚公移山》",n:"叟读sǒu"},
+  {w:"穷匮",p:"qióng kuì",m:"穷尽。",src:"《愚公移山》",n:"匮读kuì"},
+  {w:"一厝",p:"yī cuò",m:"放置（同“措”）。",src:"《愚公移山》",n:"厝读cuò"},
+  {w:"陇断",p:"lǒng duàn",m:"高而不相连的山冈。",src:"《愚公移山》",n:"陇读lǒng"},
+  {w:"棘门",p:"jí mén",m:"汉宫门名。",src:"《周亚夫军细柳》",n:"棘读jí"},
+  {w:"彀弓弩",p:"gòu gōng nǔ",m:"张满弓弩。",src:"《周亚夫军细柳》",n:"彀读gòu"},
+  {w:"按辔",p:"àn pèi",m:"控制马缰缓行。",src:"《周亚夫军细柳》",n:"辔读pèi"},
+  {w:"介胄",p:"jiè zhòu",m:"铠甲和头盔。",src:"《周亚夫军细柳》",n:"胄读zhòu"},
+  {w:"持节诏",p:"chí jié zhào",m:"拿着符节下诏令。",src:"《周亚夫军细柳》",n:"诏读zhào"},
+  {w:"作揖",p:"zuò yī",m:"两手抱拳行礼。",src:"《周亚夫军细柳》",n:"揖读yī"},
+  {w:"称谢",p:"chēng xiè",m:"称赞并道歉致意。",src:"《周亚夫军细柳》",n:""},
+  {w:"嗟乎",p:"jiē hū",m:"叹词，啊。",src:"《周亚夫军细柳》",n:"嗟读jiē"},
+  {w:"曩者",p:"nǎng zhě",m:"刚才，从前。",src:"《周亚夫军细柳》",n:"曩读nǎng"},
+  {w:"被甲",p:"pī jiǎ",m:"披着铠甲（同“披”）。",src:"《周亚夫军细柳》",n:"被读pī通披"},
+  {w:"式车",p:"shì chē",m:"扶轼（同“轼”）。",src:"《周亚夫军细柳》",n:"式读shì通轼"},
+  {w:"结庐",p:"jié lú",m:"建座简陋的房屋。",src:"《诗词五首》",n:"庐读lú"},
+  {w:"车马喧",p:"chē mǎ xuān",m:"车马喧闹声。",src:"《诗词五首》",n:"喧读xuān"},
+  {w:"东篱",p:"dōng lí",m:"东边的篱笆，指隐居处。",src:"《诗词五首》",n:"篱读lí"},
+  {w:"欲辨",p:"yù biàn",m:"想要分辨。",src:"《诗词五首》",n:"辨读biàn"},
+  {w:"花溅泪",p:"huā jiàn lèi",m:"花上溅落泪珠（感时）。",src:"《诗词五首》",n:"溅读jiàn"},
+  {w:"搔更短",p:"sāo gēng duǎn",m:"抓挠使白发更短。",src:"《诗词五首》",n:"搔读sāo"},
+  {w:"不胜簪",p:"bù shèng zān",m:"简直插不住发簪。",src:"《诗词五首》",n:"簪读zān"},
+  {w:"金鳞",p:"jīn lín",m:"闪闪如金的波纹（喻鱼或甲光）。",src:"《诗词五首》",n:"鳞读lín"},
+  {w:"塞上燕脂",p:"sài shàng yān zhī",m:"边塞血染如胭脂。",src:"《诗词五首》",n:"燕读yān"},
+  {w:"提携",p:"tí xié",m:"牵扶，带领。",src:"《诗词五首》",n:"携读xié"},
+  {w:"烽火",p:"fēng huǒ",m:"古时报警的烟火。",src:"《诗词五首》",n:"烽读fēng"},
+  {w:"抵万金",p:"dǐ wàn jīn",m:"家书珍贵抵得上万金。",src:"《诗词五首》",n:"抵读dǐ"},
+  {w:"折戟",p:"zhé jǐ",m:"折断的兵器。",src:"《诗词五首》",n:"戟读jǐ"},
+  {w:"铁未销",p:"tiě wèi xiāo",m:"铁戟还没锈蚀销蚀。",src:"《诗词五首》",n:"销读xiāo"},
+  {w:"周郎",p:"zhōu láng",m:"周瑜。",src:"《诗词五首》",n:""},
+  {w:"殷勤",p:"yīn qín",m:"情意恳切。",src:"《诗词五首》",n:"殷读yīn"},
+  {w:"谩有",p:"màn yǒu",m:"空有，徒有。",src:"《诗词五首》",n:"谩读màn"},
+  {w:"鹏正举",p:"péng zhèng jǔ",m:"大鹏正乘风高飞。",src:"《诗词五首》",n:"鹏读péng"},
+  {w:"蓬舟",p:"péng zhōu",m:"像蓬草般轻飘的小船。",src:"《诗词五首》",n:"蓬读péng"},
+];
+
+const plan=[
+ {name:"周一",theme:"第一单元《消息二则》《中国人首次进入自己的空间站》《首届诺贝尔奖颁发》《“飞天”凌空》（前段）",start:0,end:36},
+ {name:"周二",theme:"《“飞天”凌空》尾·《一着惊海天》《国行公祭》（第一单元完）·第二单元《藤野先生》（前段）",start:36,end:72},
+ {name:"周三",theme:"《藤野先生》尾·《回忆鲁迅先生》《天上有颗南仁东星》《美丽的颜色》（第二单元完）·第三单元《三峡》（前段）",start:72,end:108},
+ {name:"周四",theme:"《三峡》尾·《短文二篇》《与朱元思书》《唐诗五首》（第三单元完）·第四单元《背影》（前段）",start:108,end:144},
+ {name:"周五",theme:"《背影》尾·《白杨礼赞》《散文二篇》《昆明的雨》（第四单元完）·第五单元《中国石拱桥》（前段）",start:144,end:180},
+ {name:"周六",theme:"《中国石拱桥》尾·《苏州园林》《人民英雄永垂不朽》（前段）",start:180,end:216},
+ {name:"周日",theme:"《人民英雄永垂不朽》尾·《梦回繁华》（第五单元完）·第六单元《孟子》三章·《愚公移山》（前段）",start:216,end:252},
+ {name:"第8天",theme:"《愚公移山》尾·《周亚夫军细柳》《诗词五首》（第六单元完）",start:252,end:312}
+];
+
+
+const tabsBox=document.getElementById('tabs');
+const daysBox=document.getElementById('days');
+
+plan.forEach((day,di)=>{
+  const tab=document.createElement('button');
+  tab.className='tab'+(di===0?' active':'');
+  tab.textContent=day.name;
+  tabsBox.appendChild(tab);
+
+  const sec=document.createElement('div');
+  sec.className='day';sec.id='day'+di;
+  if(di!==0)sec.style.display='none';
+
+  const themeEl=document.createElement('div');themeEl.className='day-theme';themeEl.textContent=day.theme;sec.appendChild(themeEl);
+  const cards=allCards.slice(day.start,day.end);
+  const writeCards=cards.slice(0,20);
+  const markCards=cards.slice(20,25);
+
+  // 第一部分：35个词 词语+注音+解释
+  const st1=document.createElement('div');st1.className='section-title';
+  st1.innerHTML='第一部分 · 当日字词（'+cards.length+'个） <small>词语 + 注音 + 解释，点一下翻面看出处 / 易错</small>';
+  sec.appendChild(st1);
+  const g1=document.createElement('div');g1.className='grid';
+  cards.forEach(c=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML='<div class="card-inner"><div class="card-face card-front"><div class="word">'+c.w+'</div><div class="py">'+c.p+'</div></div><div class="card-face card-back"><div class="mean">'+c.m+'</div><div class="src">'+c.src+'</div>'+(c.n?'<div class="note">'+c.n+'</div>':'')+'</div></div>';
+    d.onclick=()=>d.classList.toggle('flip');
+    g1.appendChild(d);
+  });
+  sec.appendChild(g1);
+
+  // 第二部分：看拼音写词语20个
+  const st2=document.createElement('div');st2.className='section-title';
+  st2.innerHTML='第二部分 · 看拼音写词语（'+writeCards.length+'个） <small>看拼音写汉字，点一下翻面核对正确写法 + 易错提示</small>';
+  sec.appendChild(st2);
+  const g2=document.createElement('div');g2.className='grid';
+  writeCards.forEach(c=>{
+    const d=document.createElement('div');d.className='card write';
+    d.innerHTML='<div class="card-inner"><div class="card-face card-front"><div class="py-big">'+c.p+'</div><div class="mean">'+c.m+'</div><div class="src">'+c.src+'</div></div><div class="card-face card-back"><div class="word">'+c.w+'</div>'+(c.n?'<div class="note">'+c.n+'</div>':'')+'</div></div>';
+    d.onclick=()=>d.classList.toggle('flip');
+    g2.appendChild(d);
+  });
+  sec.appendChild(g2);
+
+  // 第三部分：给字词标注读音5个
+  const st3=document.createElement('div');st3.className='section-title';
+  st3.innerHTML='第三部分 · 标注读音（'+markCards.length+'个） <small>看汉字标读音，点一下翻面看正确拼音</small>';
+  sec.appendChild(st3);
+  const g3=document.createElement('div');g3.className='grid';
+  markCards.forEach(c=>{
+    const d=document.createElement('div');d.className='card mark';
+    d.innerHTML='<div class="card-inner"><div class="card-face card-front"><div class="word">'+c.w+'</div><div class="hint">请标出读音</div></div><div class="card-face card-back"><div class="py-big">'+c.p+'</div><div class="src">'+c.src+'</div></div></div>';
+    d.onclick=()=>d.classList.toggle('flip');
+    g3.appendChild(d);
+  });
+  sec.appendChild(g3);
+
+  daysBox.appendChild(sec);
+
+  tab.onclick=()=>{
+    plan.forEach((d,di2)=>{document.getElementById('day'+di2).style.display = di2===di?'block':'none';});
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+</script>
+</body>
+</html>
